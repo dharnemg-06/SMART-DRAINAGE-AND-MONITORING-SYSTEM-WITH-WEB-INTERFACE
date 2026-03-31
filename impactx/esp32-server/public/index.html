@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP32 Sensor Dashboard</title>
+</head>
+<body>
+  <h2>Live Sensor Data</h2>
+
+  <p>Distance: <span id="distance">--</span> cm</p>
+  <p>Gas Level: <span id="gas">--</span></p>
+
+  <script>
+    setInterval(() => {
+      fetch("/data")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("distance").innerText = data.distance;
+          document.getElementById("gas").innerText = data.gas;
+        });
+    }, 2000);
+  </script>
+</body>
+</html>
